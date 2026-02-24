@@ -40,6 +40,7 @@ body {
   justify-content: start;
   align-items: center;
   flex-direction: column;
+
   gap: 20px;
   .sec_box {
     width: 88%;
@@ -131,6 +132,18 @@ body {
     letter-spacing: 0%;
     font-family: "Russo One", sans-serif;
   }
+}
+
+.scroll {
+  margin-top: 10px;
+
+  overflow-y: scroll;
+  height: 330px;
+  display: flex;
+  justify-content: start;
+  align-items: center;
+  flex-direction: column;
+  width: 100%;
 }
 
 .fortodo {

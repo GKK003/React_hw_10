@@ -48,37 +48,39 @@ function Box() {
           </button>
         </form>
 
-        {notes.map((note, key) => (
-          <div key={key} className="fortodo">
-            <div className="column">
-              <p className="p3">{note.text}</p>
-              <p className="p4">Today at {time}</p>
-            </div>
-            <div className="flex">
-              <div
-                className="green"
-                style={{
-                  backgroundColor: note.checked ? "#20eeb0" : "transparent",
-                }}
-                onClick={() => toggleCheck(key)}
-              >
-                <img
+        <div className="scroll">
+          {notes.map((note, key) => (
+            <div key={key} className="fortodo">
+              <div className="column">
+                <p className="p3">{note.text}</p>
+                <p className="p4">Today at {time}</p>
+              </div>
+              <div className="flex">
+                <div
+                  className="green"
                   style={{
-                    display: note.checked ? "flex" : "none",
+                    backgroundColor: note.checked ? "#20eeb0" : "transparent",
                   }}
-                  src={Check}
-                  alt="check"
+                  onClick={() => toggleCheck(key)}
+                >
+                  <img
+                    style={{
+                      display: note.checked ? "flex" : "none",
+                    }}
+                    src={Check}
+                    alt="check"
+                  />
+                </div>
+                <img
+                  className="trash"
+                  src={Delete}
+                  alt="delete"
+                  onClick={() => handleDelete(key)}
                 />
               </div>
-              <img
-                className="trash"
-                src={Delete}
-                alt="delete"
-                onClick={() => handleDelete(key)}
-              />
             </div>
-          </div>
-        ))}
+          ))}
+        </div>
       </div>
     </div>
   );
