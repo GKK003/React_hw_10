@@ -11,9 +11,6 @@ function Box() {
     hour12: true,
   });
 
-  const [display, setDisplay] = useState("none");
-  const [bgr, setBgr] = useState("transparent");
-
   const [value, setValue] = useState("");
   const [notes, setNotes] = useState([]);
 
