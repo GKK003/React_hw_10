@@ -21,8 +21,14 @@ function Box() {
     event.preventDefault();
     if (value.trim() === "") return;
 
-    setNotes([...notes, value]);
+    setNotes([...notes, { text: value, checked: false }]);
     setValue("");
+  };
+
+  const toggleCheck = (index) => {
+    const newNotes = [...notes];
+    newNotes[index].checked = !newNotes[index].checked;
+    setNotes(newNotes);
   };
 
   const handleDelete = (indexToDelete) => {
@@ -48,28 +54,20 @@ function Box() {
         {notes.map((note, key) => (
           <div key={key} className="fortodo">
             <div className="column">
-              <p className="p3">{note}</p>
+              <p className="p3">{note.text}</p>
               <p className="p4">Today at {time}</p>
             </div>
             <div className="flex">
               <div
                 className="green"
                 style={{
-                  backgroundColor: bgr,
+                  backgroundColor: note.checked ? "#20eeb0" : "transparent",
                 }}
-                onClick={() => {
-                  if (bgr == "transparent") {
-                    setBgr("#20eeb0");
-                    setDisplay("flex");
-                  } else {
-                    setBgr("transparent");
-                    setDisplay("none");
-                  }
-                }}
+                onClick={() => toggleCheck(key)}
               >
                 <img
                   style={{
-                    display: display,
+                    display: note.checked ? "flex" : "none",
                   }}
                   src={Check}
                   alt="check"
@@ -79,9 +77,7 @@ function Box() {
                 className="trash"
                 src={Delete}
                 alt="delete"
-                onClick={() => {
-                  handleDelete(key);
-                }}
+                onClick={() => handleDelete(key)}
               />
             </div>
           </div>
